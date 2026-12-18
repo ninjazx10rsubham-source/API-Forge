@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Forge — REST API Tester</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">AF</span>
+      <div>
+        <h1>API Forge</h1>
+        <p class="subtitle">Lightweight Browser REST Client</p>
+      </div>
+    </div>
+
+    <div class="preset-bar">
+      <select id="presetSelect" aria-label="Load sample request">
+        <option value="">Sample Presets...</option>
+        <option value="gh-user">GET GitHub User (octocat)</option>
+        <option value="jp-posts">GET JSONPlaceholder Posts</option>
+        <option value="jp-create">POST Create Resource</option>
+      </select>
+      <button type="button" class="btn btn-ghost" id="clearHistoryBtn">Clear History</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Request History</h2>
+      <ul class="history-list" id="historyList"></ul>
+    </aside>
+
+    <main class="main">
+      <form class="request-bar" id="requestForm">
+        <select id="methodSelect" aria-label="HTTP Method">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="PATCH">PATCH</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <input
+          type="url"
+          id="urlInput"
+          required
+          placeholder="https://api.github.com/users/octocat"
+          value="https://api.github.com/users/octocat"
+        />
+        <button type="submit" class="btn btn-primary" id="sendBtn">Send</button>
+      </form>
+
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-req-tab="params">Query Params</button>
+          <button type="button" class="tab-btn" data-req-tab="headers">Headers</button>
+          <button type="button" class="tab-btn" data-req-tab="body">JSON Body</button>
+        </div>
+
+        <div class="tab-content active" id="req-params">
+          <div class="kv-list" id="paramsList"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addParamBtn">+ Add Param</button>
+        </div>
+
+        <div class="tab-content" id="req-headers">
+          <div class="kv-list" id="headersList"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addHeaderBtn">+ Add Header</button>
+        </div>
+
+        <div class="tab-content" id="req-body">
+          <div class="body-actions">
+            <span class="muted">Raw JSON Payload</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="prettifyBtn">Prettify JSON</button>
+          </div>
+          <textarea id="bodyInput" rows="7" spellcheck="false" placeholder='{"title": "Hello API"}'></textarea>
+        </div>
+      </section>
+
+      <section class="panel response-panel">
+        <div class="response-header">
+          <div class="tabs">
+            <button type="button" class="res-tab-btn active" data-res-tab="res-body">Response Body</button>
+            <button type="button" class="res-tab-btn" data-res-tab="res-headers">Headers</button>
+          </div>
+          <div class="metrics">
+            <span class="status-pill" id="statusBadge">Ready</span>
+            <span class="metric" id="timeMetric">0 ms</span>
+            <span class="metric" id="sizeMetric">0 B</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyResBtn">Copy</button>
+          </div>
+        </div>
+
+        <div class="res-content active" id="res-body">
+          <pre class="code-output" id="responseOutput">Send a request to inspect the response.</pre>
+        </div>
+
+        <div class="res-content" id="res-headers">
+          <pre class="code-output" id="responseHeaders">No response headers yet.</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
